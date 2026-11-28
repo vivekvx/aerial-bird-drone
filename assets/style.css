@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+:root { --ink:#153247; --navy:#0c2838; --teal:#157b83; --line:#d5e3e8; --muted:#567182; --paper:#f3f8fa; }
+html, body, [class*="css"], [data-testid="stAppViewContainer"] { font-family:'Source Sans 3',sans-serif; }
+[data-testid="stAppViewContainer"] { background:var(--paper); color:var(--ink); }
+.block-container { max-width:1180px; padding-top:2.2rem; padding-bottom:4rem; }
+h1, h2, h3 { font-family:'Barlow Condensed',sans-serif !important; letter-spacing:.01em; }
+button:focus-visible, input:focus-visible, [role="button"]:focus-visible { outline:3px solid #e5a65a !important; outline-offset:3px; }
+.sky-hero { background:var(--navy); color:#f6fbfc; border-radius:18px; min-height:340px; display:grid; grid-template-columns:1.24fr .76fr; overflow:hidden; margin-bottom:2.1rem; }
+.sky-copy { padding:44px 48px 46px; display:flex; flex-direction:column; justify-content:space-between; }
+.sky-brand { font-size:15px; font-weight:700; letter-spacing:.035em; color:#b9dde2; }
+.sky-title { font-family:'Barlow Condensed',sans-serif; font-size:clamp(60px,7vw,102px); line-height:.87; font-weight:600; letter-spacing:-.018em; margin:24px 0 18px; }
+.sky-description { max-width:540px; color:#d6e7eb; font-size:18px; line-height:1.48; margin:0; }
+.sky-legend { border-top:1px solid #446475; padding-top:17px; margin-top:28px; display:flex; gap:25px; flex-wrap:wrap; font-size:14px; color:#bad3da; }
+.sky-legend span::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:9px; background:#72c7ce; }
+.sky-legend span:last-child::before { background:#eab16e; }
+.sky-visual { min-height:340px; position:relative; background:#dce9ec; }
+.sky-visual img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.sky-visual::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); pointer-events:none; }
+.sky-visual-tag { position:absolute; left:16px; bottom:16px; z-index:1; background:rgba(12,40,56,.92); color:#e6f5f5; padding:8px 12px; border-radius:4px; font-size:13px; }
+.section-heading { font-family:'Barlow Condensed',sans-serif; color:var(--ink); font-weight:600; font-size:38px; line-height:1; margin:0 0 8px; }
+.section-copy { color:var(--muted); font-size:16px; margin:0 0 22px; }
+.workflow-rule { border:0; border-top:1px solid var(--line); margin:32px 0; }
+.empty-state { background:#e8f1f4; border:1px dashed #aac5ce; border-radius:12px; padding:23px 26px; color:#456577; margin-top:19px; }
+.result-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:27px 30px 28px; min-height:230px; }
+.result-overline { font-size:14px; font-weight:700; color:var(--muted); margin:0 0 6px; }
+.result-name { font-family:'Barlow Condensed',sans-serif; font-size:78px; line-height:.95; color:var(--ink); margin:0 0 22px; }
+.result-confidence { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:16px; color:var(--muted); }
+.result-confidence strong { font-size:31px; font-weight:700; color:var(--teal); }
+.confidence-track { background:#e5f0f1; height:10px; border-radius:99px; overflow:hidden; margin:8px 0 18px; }
+.confidence-fill { background:var(--teal); height:100%; border-radius:99px; }
+.result-note { color:var(--muted); font-size:14px; line-height:1.5; margin:0; }
+.detection-intro { color:var(--muted); margin:0 0 16px; }
+.object-count { font-size:16px; color:var(--ink); font-weight:600; margin:12px 0; }
+.app-footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; margin-top:46px; padding-top:15px; }
+div[data-testid="stFileUploader"] { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 13px; }
+div[data-testid="stFileUploader"] section { border:1px dashed #9dbbc5; border-radius:8px; background:#f7fbfc; }
+div[data-testid="stImage"] img { border-radius:10px; }
+@media (max-width:760px) {
+  .block-container { padding:1rem 1rem 3rem; }
+  div[data-testid="stHorizontalBlock"] { flex-direction:column; }
+  div[data-testid="stColumn"] { width:100% !important; flex:1 1 auto !important; }
+  .sky-hero { grid-template-columns:1fr; }
+  .sky-copy { padding:30px 26px; }
+  .sky-title { font-size:64px; }
+  .sky-visual { min-height:220px; }
+  .result-name { font-size:64px; }
+}

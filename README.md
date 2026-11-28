@@ -38,6 +38,10 @@ python3.11 -m venv .venv
 
 To rebuild the comparison report and silent walkthrough video after training, run `.venv/bin/python -m src.make_report` and `.venv/bin/python -m src.make_demo_video`. Video generation requires `ffmpeg` on `PATH`.
 
+## Streamlit Community Cloud
+
+The app entrypoint is `app.py` on the `main` branch. Community Cloud installs Python dependencies from `requirements.txt`, Linux packages from `packages.txt`, and the app theme from `.streamlit/config.toml`. Select Python 3.11 when creating the deployment. The trained checkpoints and detector weights are committed, so the deployed app can run without downloading the datasets or retraining.
+
 ## Project layout
 
 | Path | Purpose |
