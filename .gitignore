@@ -5,6 +5,7 @@ data/
 runs/
 reports/training.log
 reports/detection.log
+reports/ui_smoke.log
 reports/yolo_runs/
 reports/detection_data.yaml
 yolov8n.pt

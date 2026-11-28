@@ -90,6 +90,11 @@ with settings_col:
 if uploaded is None:
     st.markdown('<div class="empty-state">Your image and prediction will appear here after you upload a photo.</div>', unsafe_allow_html=True)
 else:
+    signature = uploaded.read(8)
+    uploaded.seek(0)
+    if not (signature.startswith(b"\xff\xd8\xff") or signature == b"\x89PNG\r\n\x1a\n"):
+        st.error("This file could not be read as an image. Choose a JPG or PNG photo and try again.")
+        st.stop()
     try:
         image = Image.open(uploaded).convert("RGB")
     except (UnidentifiedImageError, OSError):
@@ -106,7 +111,7 @@ else:
     st.markdown('<hr class="workflow-rule">', unsafe_allow_html=True)
     image_col, result_col = st.columns([1.2, 0.8], gap="large")
     with image_col:
-        st.image(image, caption="Uploaded image", use_container_width=True)
+        st.image(image, caption="Uploaded image", width="stretch")
     with result_col:
         st.markdown(
             f"""
@@ -128,10 +133,10 @@ else:
             detector = load_detector()
             result = detector.predict(image, conf=0.25, verbose=False)[0]
             annotated = Image.fromarray(result.plot()[:, :, ::-1].copy())
-            st.image(annotated, caption="Detected objects", use_container_width=True)
+            st.image(annotated, caption="Detected objects", width="stretch")
             count = len(result.boxes)
             st.markdown(f'<p class="object-count">{count} object{"s" if count != 1 else ""} found</p>', unsafe_allow_html=True)
             if count == 0:
-                st.caption("Try another image with a visible bird or drone.")
+                st.warning("No bird or drone was detected. The classification above may not apply to this image.")
 
 st.markdown('<div class="app-footer">A research prototype trained on curated imagery. Check predictions before using them in the field.</div>', unsafe_allow_html=True)
