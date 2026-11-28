@@ -1,0 +1,4 @@
+{
+  "kind": "mobilenet_v3_small",
+  "checkpoint": "mobilenet_v3_small.pt"
+}

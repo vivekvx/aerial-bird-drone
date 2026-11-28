@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+data/
+runs/
+.streamlit/
+reports/training.log
+reports/detection.log
+reports/yolo_runs/
+reports/detection_data.yaml
+yolov8n.pt

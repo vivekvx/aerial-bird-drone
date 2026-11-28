@@ -1,0 +1,50 @@
+{
+  "classification": {
+    "counts": {
+      "train/bird": 1414,
+      "train/drone": 1248,
+      "valid/bird": 217,
+      "valid/drone": 225,
+      "test/bird": 121,
+      "test/drone": 94
+    },
+    "total": 3319,
+    "source_groups": 2187,
+    "cross_split_source_groups": 0,
+    "image_sizes": {
+      "(416, 416)": 3319
+    },
+    "image_errors": []
+  },
+  "detection": {
+    "counts": {
+      "train": {
+        "images": 2728,
+        "labels": 2728
+      },
+      "valid": {
+        "images": 448,
+        "labels": 448
+      },
+      "test": {
+        "images": 224,
+        "labels": 224
+      }
+    },
+    "total_images": 3400,
+    "empty_annotations": 81,
+    "class_boxes": {
+      "0": 3157,
+      "1": 1702
+    },
+    "source_groups": 2239,
+    "cross_split_source_groups": 0,
+    "invalid": []
+  },
+  "archive_comparison": {
+    "matched_images": 3319,
+    "detection_only_images": 81,
+    "different_image_bytes": [],
+    "label_mismatches": []
+  }
+}
